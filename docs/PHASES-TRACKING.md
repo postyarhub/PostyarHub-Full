@@ -4,8 +4,8 @@
 
 | فاز | عنوان | شاخه کاری | وضعیت | معیار پذیرش |
 |---|---|---|---|---|
-| ۰ | شبکه امنیتی و بکاپ | `staging/phase-0-safety` | در انتظار اقدام هاست | تیک خوردن همه موارد زیر |
-| ۱ | اصلاحات امنیتی فوری (۲۴–۴۸ ساعت) | `staging/phase-1-security` (بعداً) | شروع نشده | 403/404 برای مسیرهای حساس + هدرهای امنیتی در اسکن خارجی |
+| ۰ | شبکه امنیتی و بکاپ | `staging/phase-0-safety` | بکاپ گرفته شد — در انتظار checksum و کپی خارج از هاست | تیک خوردن همه موارد زیر |
+| ۱ | اصلاحات امنیتی فوری (۲۴–۴۸ ساعت) | `staging/phase-1-security` | در حال آماده‌سازی روی staging | 403/404 برای مسیرهای حساس + هدرهای امنیتی در اسکن خارجی |
 | ۲ | کیفیت کد و یکپارچه‌سازی (هفته ۱) | `staging/phase-2-quality` (بعداً) | شروع نشده | merge/بستن ۳ شاخه fix + smoke test سبز |
 | ۳ | کارایی و SEO (هفته ۲) | `staging/phase-3-perf-seo` (بعداً) | شروع نشده | Lighthouse موبایل Perf ≥۹۰ و SEO ≥۹۵ |
 | ۴ | پایداری و عملیات (ماه ۱) | `staging/phase-4-ops` (بعداً) | شروع نشده | یک ماه بدون outage + بکاپ هفتگی خودکار verify شده |
@@ -18,17 +18,17 @@
 - [x] شاخه کاری `staging/phase-0-safety`
 - [x] `BASELINE.md`، `docs/PHASE-ZERO.md`، `docs/ROADMAP-TO-9.md`
 
-**سمت هاست (دستی — توسط کاربر):**
-- [ ] بکاپ DB: `mysqldump -u DB_USER -p --single-transaction --routines --triggers DB_NAME > postyar-db-$(date +%F-%H%M).sql && gzip postyar-db-*.sql`
-- [ ] بکاپ فایل: `tar -czf postyar-files-$(date +%F-%H%M).tar.gz public_html postelrobbal`
-- [ ] Checksum: `sha256sum postyar-files-*.tar.gz > postyar-files.sha256 && sha256sum -c postyar-files.sha256`
-- [ ] کپی بکاپ‌ها به مکان خارج از هاست
-- [ ] ثبت تعداد و حجم جداول DB
-- [ ] اعلام Freeze Rule (ممنوعیت ویرایش مستقیم روی هاست)
+**سمت هاست (دستی):**
+- [x] بکاپ DB (تأیید کاربر — تاریخ: 2026-12-01)
+- [x] بکاپ فایل‌ها (تأیید کاربر — تاریخ: 2026-12-01)
+- [ ] صحت‌سنجی checksum: اجرای `sha256sum -c postyar-files.sha256`
+- [ ] کپی بکاپ‌ها به مکان خارج از هاست (کلود یا سخت‌افزار جدا) — بکاپ روی خود هاست، بکاپ نیست
+- [ ] ثبت تعداد و حجم جداول DB (برای مقایسه پس از restore)
+- [x] Freeze Rule اعلام شد (ممنوعیت ویرایش مستقیم روی هاست — فعال از 2026-12-01)
 
 ---
 
-## فاز ۱ — چک‌لیست (بعد از تکمیل فاز ۰)
+## فاز ۱ — چک‌لیست
 - [ ] مسدودسازی وب‌دسترسی به `postelrobbal/private`، `config`، `logs`، `storage`، `.env*` در `.htaccess`
 - [ ] هدرهای امنیتی: `X-Frame-Options`، `X-Content-Type-Options`، `Referrer-Policy`، `Permissions-Policy`، HSTS، CSP
 - [ ] حذف `public_html/49958912.txt` و پوشه `tmp/` و محتوای debug

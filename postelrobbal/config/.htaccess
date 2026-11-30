@@ -1,0 +1,10 @@
+# Postyar hardening (phase-1): this directory must never be served by any web server.
+# On the current host this tree lives outside the document root
+# (/home/postyarh/postelrobbal), so this file is defense-in-depth only.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order deny,allow
+  Deny from all
+</IfModule>

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sync": [
+    "public_html/.htaccess",
+    "postelrobbal/config/.htaccess",
+    "postelrobbal/logs/.htaccess",
+    "postelrobbal/private/.htaccess",
+    "postelrobbal/storage/.htaccess",
+    "postelrobbal/run/.htaccess",
+    "postelrobbal/reports/.htaccess",
+    "postelrobbal/scripts/.htaccess",
+    "postelrobbal/database/.htaccess",
+    "postelrobbal/postman/.htaccess",
+    "postelrobbal/postyar-bale-recovery/.htaccess",
+    "postelrobbal/scheduler/.htaccess",
+    "postelrobbal/workers/.htaccess"
+  ],
+  "delete": [
+    "public_html/49958912.txt"
+  ]
+}

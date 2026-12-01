@@ -4,6 +4,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # PHASE-1-HARDENING: block web access to app runtime helpers
+  # (Passenger restart marker and any temp files inside tmp/).
+  RewriteRule ^tmp(/|$) - [F,L]
+
   # Normalize www/other hosts to the canonical apex over HTTPS.
   RewriteCond %{HTTP_HOST} !^postyarhub\.ir(?::443)?$ [NC]
   RewriteRule ^ https://postyarhub.ir%{REQUEST_URI} [R=301,L,NE]
@@ -42,6 +46,11 @@
 
 ErrorDocument 404 /404.html
 
+# PHASE-1-HARDENING: never serve backups, dumps, logs, local configs or swap files.
+<FilesMatch "(?i)\.(sql|bak|old|orig|save|swp|log|ini|conf|sh|ya?ml)$">
+  Require all denied
+</FilesMatch>
+
 # Never list or expose hidden files.
 <FilesMatch "^\.">
   Require all denied
@@ -67,6 +76,7 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set X-Frame-Options "DENY"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self' blob:;"
   <FilesMatch "^index\.html$">
     Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
